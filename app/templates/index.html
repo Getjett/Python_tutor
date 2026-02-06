@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyMaster_V2 // Socratic Mentor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette based on screenshot */
+            --bg-color: #0d1117;        /* Deep dark background */
+            --pane-bg: #161b22;         /* Slightly lighter pane bg */
+            --border-color: #30363d;    /* Subtle borders */
+            --accent-primary: #2ea043;  /* GitHub-like green for success/action */
+            --accent-neon: #00ff41;     /* Hacker neon green for highlights */
+            --text-main: #c9d1d9;       /* Off-white text */
+            --text-muted: #8b949e;      /* Muted text */
+            --terminal-bg: #000000;     /* Pure black for terminal */
+            --header-height: 50px;
+            --footer-height: 30px;
+            --sidebar-width: 250px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- HEADER --- */
+        .app-header {
+            height: var(--header-height);
+            background-color: var(--pane-bg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.1em;
+            color: var(--accent-neon);
+            border: 1px solid var(--accent-neon);
+            padding: 4px 8px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .challenge-info {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            color: var(--text-main);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hint-meter {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            font-size: 0.75em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .meter-bar {
+            width: 20px;
+            height: 6px;
+            background-color: #333;
+            border-radius: 2px;
+        }
+        .meter-bar.active { background-color: var(--accent-neon); }
+
+        .btn-execute {
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+        .btn-execute:hover { background-color: #3fb950; }
+        .btn-execute svg { width: 14px; height: 14px; fill: currentColor; }
+
+        .api-input {
+            background: #0d1117;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8em;
+            width: 150px;
+        }
+        .api-input:focus { outline: none; border-color: var(--accent-primary); color: var(--text-main); }
+
+        /* --- MAIN LAYOUT --- */
+        .main-container {
+            display: flex;
+            flex-grow: 1;
+            height: calc(100vh - var(--header-height) - var(--footer-height));
+        }
+
+        /* --- SIDEBAR --- */
+        #sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--pane-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8em;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .course-group {
+            margin-bottom: 10px;
+        }
+
+        .course-title {
+            padding: 10px 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .lesson-item {
+            padding: 8px 15px 8px 25px;
+            font-size: 0.85em;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 2px solid transparent;
+        }
+        .lesson-item:hover { background-color: rgba(255, 255, 255, 0.05); color: var(--text-main); }
+        .lesson-item.active { 
+            background-color: rgba(46, 160, 67, 0.1); 
+            color: var(--accent-neon); 
+            border-left-color: var(--accent-neon);
+        }
+        
+        .status-icon {
+            width: 12px;
+            height: 12px;
+            border: 1px solid var(--text-muted);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .status-icon.completed {
+            border-color: var(--accent-primary);
+            background-color: var(--accent-primary);
+        }
+        .status-icon.completed::after {
+            content: "✓";
+            font-size: 8px;
+            color: white;
+        }
+
+
+        /* --- WORKSPACE --- */
+        .workspace {
+            flex-grow: 1;
+            display: flex;
+        }
+
+        .pane {
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .pane-label {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7em;
+            color: var(--text-muted);
+            opacity: 0.5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            pointer-events: none;
+        }
+
+        /* --- LEFT PANE: PROBLEM --- */
+        #pane-problem {
+            width: 25%;
+            background-color: var(--bg-color);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .problem-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+            line-height: 1.4;
+        }
+
+        .section-title {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-neon);
+            font-size: 0.8em;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .req-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.9em;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+        .req-list li {
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        .req-num { color: var(--accent-primary); font-family: 'JetBrains Mono', monospace; }
+
+        .constraint-box {
+            background-color: rgba(48, 54, 61, 0.4);
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            color: var(--text-muted);
+            border: 1px dashed var(--border-color);
+        }
+
+        /* --- CENTER PANE: TERMINAL --- */
+        #pane-terminal {
+            width: 35%;
+            background-color: var(--terminal-bg);
+            display: flex;
+            flex-direction: column;
+        }
+
+        #terminal-output {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .chat-msg { margin-bottom: 20px; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .chat-ai { color: var(--accent-primary); border-left: 2px solid var(--accent-primary); padding-left: 15px; }
+        .chat-user { color: white; text-align: right; border-right: 2px solid #fff; padding-right: 15px; }
+        .chat-system { color: var(--text-muted); font-style: italic; font-size: 0.85em; text-align: center; margin: 10px 0; }
+
+        .option-card {
+            background-color: #161b22;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .option-card:hover { border-color: var(--accent-neon); box-shadow: 0 0 10px rgba(0, 255, 65, 0.1); }
+        .option-label { font-size: 0.8em; color: var(--text-muted); text-transform: uppercase; }
+        .option-text { font-weight: bold; color: white; }
+
+        #terminal-input-wrapper {
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            background-color: #0d1117;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .prompt-symbol { color: var(--accent-neon); font-family: 'JetBrains Mono', monospace; font-weight: bold; }
+        
+        #terminal-input {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1em;
+            outline: none;
+        }
+
+        /* --- RIGHT PANE: EDITOR --- */
+        #pane-editor {
+            width: 40%;
+            background-color: var(--bg-color);
+            position: relative;
+        }
+
+        .editor-tabs {
+            display: flex;
+            background-color: var(--pane-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .tab {
+            padding: 10px 20px;
+            font-size: 0.85em;
+            color: var(--text-muted);
+            border-right: 1px solid var(--border-color);
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .tab.active { background-color: var(--bg-color); color: var(--accent-neon); border-top: 2px solid var(--accent-neon); }
+
+        #code-editor {
+            width: 100%;
+            height: auto;
+            flex: 1;
+            background-color: var(--bg-color);
+            overflow: hidden;
+        }
+        #editor-resize-handle {
+            height: 4px;
+            background-color: var(--border-color);
+            cursor: ns-resize;
+            flex-shrink: 0;
+            transition: background-color 0.2s;
+        }
+        #editor-resize-handle:hover {
+            background-color: var(--accent-neon);
+        }
+        #output-panel {
+            height: 160px;
+            min-height: 40px;
+            background-color: var(--pane-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+        .output-header {
+            padding: 8px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75em;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #output-body {
+            flex-grow: 1;
+            padding: 12px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            background-color: #0d1117;
+            color: white;
+            white-space: pre-wrap;
+        }
+        .btn-output-clear {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            cursor: pointer;
+        }
+        .btn-output-clear:hover {
+            color: white;
+            border-color: white;
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent-neon);
+            color: black;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .status-badge.visible { opacity: 1; }
+        .status-dot { width: 8px; height: 8px; background-color: black; border-radius: 50%; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        /* --- FOOTER --- */
+        .app-footer {
+            height: var(--footer-height);
+            background-color: var(--pane-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7em;
+            color: var(--text-muted);
+            gap: 20px;
+            z-index: 10;
+        }
+        .footer-item { display: flex; align-items: center; gap: 6px; }
+        .status-indicator { width: 6px; height: 6px; background-color: var(--accent-primary); border-radius: 50%; }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 100; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.8); 
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: var(--pane-bg);
+            margin: 10% auto; 
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            width: 500px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .modal-header {
+            font-size: 1.2em;
+            color: var(--accent-neon);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .close {
+            color: var(--text-muted);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover { color: white; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 0.9em; }
+        .form-select, .form-input {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: white;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .form-select:focus, .form-input:focus { border-color: var(--accent-primary); outline: none; }
+        
+        .btn-generate {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            transition: background 0.2s;
+        }
+        .btn-generate:hover { background-color: #3fb950; }
+        .btn-generate:disabled { background-color: var(--border-color); cursor: not-allowed; }
+
+        /* --- DASHBOARD VIEW --- */
+        #dashboard-view {
+            display: flex;
+            height: calc(100vh - var(--header-height) - var(--footer-height));
+            background-color: var(--bg-color);
+        }
+
+        .dash-sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--pane-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dash-nav-item {
+            padding: 10px 15px;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .dash-nav-item:hover, .dash-nav-item.active {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+        .dash-nav-item.active {
+            border-left: 3px solid var(--accent-primary);
+        }
+
+        .dash-main {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .dash-header {
+            margin-bottom: 30px;
+        }
+        .dash-title {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 10px;
+        }
+        .dash-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            max-width: 600px;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            background-color: var(--pane-bg);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .search-box {
+            flex-grow: 1;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+        }
+        .search-box:focus { outline: none; border-color: var(--accent-primary); }
+
+        .filter-select {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .problem-card {
+            background-color: var(--pane-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 220px;
+        }
+        .problem-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-color: var(--text-muted);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        .card-difficulty {
+            font-size: 0.7em;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .diff-easy { color: #3fb950; border: 1px solid #3fb950; }
+        .diff-medium { color: #d29922; border: 1px solid #d29922; }
+        .diff-hard { color: #f85149; border: 1px solid #f85149; }
+        .diff-google { color: #a371f7; border: 1px solid #a371f7; } /* Purple for Google */
+
+        .card-bookmark {
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .card-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 0.85em;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .tag {
+            font-size: 0.7em;
+            background-color: rgba(255,255,255,0.1);
+            color: var(--text-main);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+
+        .progress-mini {
+            flex-grow: 1;
+            margin-right: 15px;
+        }
+        .progress-label {
+            font-size: 0.7em;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .progress-track {
+            height: 4px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 2px;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent-primary);
+            border-radius: 2px;
+            width: 0%;
+        }
+
+        .btn-card-action {
+            background-color: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-main);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-card-action:hover {
+            border-color: white;
+            color: white;
+            background-color: rgba(255,255,255,0.05);
+        }
+        .btn-card-action.primary {
+            background-color: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: white;
+        }
+        .btn-card-action.primary:hover {
+            background-color: #3fb950;
+        }
+
+        /* Hide Sidebar in Workspace */
+        #workspace-view .sidebar-header, #workspace-view #sidebar {
+            display: none !important; /* Force hide old sidebar */
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-logo" onclick="toggleSidebar()">PYMASTER_V2</div>
+            <div class="challenge-info" id="active-challenge">Initializing...</div>
+        </div>
+        
+        <div class="header-controls">
+            <select id="hint-level-select" class="api-input" title="Hint Level" style="width:120px; margin-right: 10px; background-color: var(--bg-color); color: white; border: 1px solid var(--border-color); border-radius: 4px; padding: 8px;">
+                <option value="low">Hint: Low</option>
+                <option value="medium">Hint: Medium</option>
+                <option value="high">Hint: High</option>
+            </select>
+            
+            <button class="btn-execute" id="btn-catalog" onclick="openCatalog()" style="margin-right: 10px; background-color: #1f6feb;">
+                <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+                CATALOG
+            </button>
+            <input type="password" id="api-key-input" class="api-input" placeholder="GROQ API KEY" title="Auto-saved locally">
+            <select id="response-style" class="api-input" title="AI response style" style="width:160px">
+                <option value="very_clear">Very Clear</option>
+                <option value="short">Short</option>
+                <option value="detailed">Detailed</option>
+            </select>
+
+            <button class="btn-execute" id="btn-run" onclick="runCode()" style="background-color: #238636; margin-right: 10px;">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                RUN
+            </button>
+            <button class="btn-execute" id="btn-execute" onclick="executeValidation()">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                EXECUTE
+            </button>
+        </div>
+    </header>
+
+    <!-- DASHBOARD VIEW -->
+    <div id="dashboard-view">
+        <div class="dash-sidebar">
+            <div class="dash-nav-item active" id="filter-all" onclick="applyFilter('all')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>ALL PROBLEMS</span>
+            </div>
+            <div class="dash-nav-item" id="nav-concepts" onclick="loadConcepts()">
+                <span>CONCEPTS</span>
+            </div>
+            <div class="dash-nav-item" id="nav-techniques" onclick="loadTechniques()">
+                <span>TECHNIQUES</span>
+            </div>
+            <div class="dash-nav-item" id="filter-google" onclick="applyFilter('google')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path><path d="M12 8v4l3 3"></path></svg>
+                <span>GOOGLE PREP</span>
+            </div>
+            <div class="dash-nav-item" id="filter-beginner" onclick="applyFilter('beginner')">
+                <span>BEGINNER</span>
+            </div>
+            <div class="dash-nav-item" id="filter-intermediate" onclick="applyFilter('intermediate')">
+                <span>INTERMEDIATE</span>
+            </div>
+            <div class="dash-nav-item" id="filter-advanced" onclick="applyFilter('advanced')">
+                <span>ADVANCED</span>
+            </div>
+            <div style="flex-grow:1"></div>
+            <div class="dash-nav-item" onclick="showWorkspace()" id="nav-return" style="display:none; border-top: 1px solid var(--border-color); color: var(--accent-neon);">
+                <span>→ RESUME SESSION</span>
+            </div>
+        </div>
+
+        <div class="dash-main">
+            <div class="dash-header">
+                <div class="dash-title">Problem Catalog</div>
+                <div class="dash-subtitle">
+                    Select a challenge to begin. Master the patterns required for top-tier technical interviews.
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" class="search-box" placeholder="Search by title, tag, or topic..." id="search-input" onkeyup="filterProblems()">
+                <select class="filter-select" id="diff-filter" onchange="filterProblems()">
+                    <option value="all">All Difficulties</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+                <select class="filter-select" id="status-filter" onchange="filterProblems()">
+                    <option value="all">All Status</option>
+                    <option value="new">New</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="problems-grid" id="problems-grid">
+                <!-- Cards injected via JS -->
+                <div style="color: var(--text-muted); padding: 20px;">Loading catalog...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WORKSPACE VIEW -->
+    <div id="workspace-view" class="main-container" style="display:none;">
+        <!-- WORKSPACE -->
+        <div class="workspace">
+            
+            <!-- LEFT: PROBLEM -->
+            <div id="pane-problem" class="pane">
+                <div class="pane-label">PROBLEM WORKSPACE</div>
+                
+                <div style="padding: 15px 20px 0 20px;">
+                    <button onclick="showDashboard()" style="background:none; border:none; color: var(--accent-neon); cursor:pointer; font-family:'JetBrains Mono'; font-size: 0.8em; display:flex; align-items:center; gap:5px; padding:0;">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        BACK TO CATALOG
+                    </button>
+                </div>
+
+                <h1 class="problem-title" id="p-title" style="margin-top: 10px;">Loading...</h1>
+                <p style="color: var(--text-muted); font-size: 0.9em; margin-bottom: 20px;" id="p-desc">
+                    Fetching challenge data...
+                </p>
+
+                <div class="section-title">REQUIREMENTS</div>
+                <ul class="req-list" id="p-objectives">
+                    <!-- Items injected by JS -->
+                </ul>
+
+                <div class="section-title">CONSTRAINTS</div>
+                <div class="constraint-box">
+                    <ul class="req-list" id="p-constraints" style="margin:0;">
+                        <!-- Items injected by JS -->
+                    </ul>
+                </div>
+                
+                <div class="section-title" style="display: flex; justify-content: space-between; align-items: center;">
+                    PSEUDOCODE 
+                    <button id="btn-toggle-pseudocode" onclick="togglePseudocode()" style="background:none; border:none; color: var(--accent-primary); cursor: pointer; font-family: 'JetBrains Mono'; font-size: 0.8em;">[SHOW]</button>
+                </div>
+                <div class="constraint-box" id="p-pseudocode" style="white-space:pre-wrap; display: none;"></div>
+                
+                <div class="section-title">CONCEPTS TO KNOW</div>
+                <ul class="req-list" id="p-concepts">
+                    <!-- Items injected by JS -->
+                </ul>
+            </div>
+
+            <!-- CENTER: TERMINAL -->
+            <div id="pane-terminal" class="pane">
+                <div class="pane-label">GUIDANCE TERMINAL V1.0.4</div>
+                
+                <div id="terminal-output">
+                    <div class="chat-msg chat-system">
+                        [AI_GUIDE]: SYSTEM_READY<br>
+                        Welcome to the workspace. Explain your logic before implementing.
+                    </div>
+                    <!-- Dynamic Chat -->
+                </div>
+
+                <!-- Suggestion/Hint Cards -->
+                <div id="suggestion-area" style="padding: 0 20px 20px 20px;"></div>
+
+                <div id="terminal-input-wrapper">
+                    <span class="prompt-symbol">&gt;</span>
+                    <input type="text" id="terminal-input" placeholder="Type your reasoning here..." autocomplete="off">
+                </div>
+            </div>
+
+            <!-- RIGHT: EDITOR -->
+            <div id="pane-editor" class="pane">
+                <div class="editor-tabs">
+                    <div class="tab active" id="tab-solution" onclick="switchTab('solution.py')">solution.py</div>
+                    <div class="tab" id="tab-tests" onclick="switchTab('tests.py')">tests.py</div>
+                </div>
+                
+                <div id="code-editor"></div>
+                <div id="editor-resize-handle"></div>
+                <div id="output-panel">
+                    <div class="output-header">
+                        <span>EXECUTION OUTPUT</span>
+                        <button id="btn-clear-output" class="btn-output-clear" onclick="clearOutput()">CLEAR</button>
+                    </div>
+                    <div id="output-body"></div>
+                </div>
+                
+                <div class="status-badge" id="ai-badge">
+                    <div class="status-dot"></div>
+                    AI ANALYZING...
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-item"><div class="status-indicator"></div> LINK_STABLE</div>
+        <div class="footer-item" id="save-status">SAVED</div>
+        <div class="footer-item">UTF-8</div>
+        <div style="flex-grow:1; text-align:right;">v2.4.12-STABLE</div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    <script>
+        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs' }});
+        require(['vs/editor/editor.main'], function() {
+            monacoEditor = monaco.editor.create(document.getElementById('code-editor'), {
+                value: fileContents['solution.py'],
+                language: 'python',
+                theme: 'vs-dark',
+                automaticLayout: true,
+                minimap: { enabled: false },
+                fontSize: 14,
+                fontFamily: 'JetBrains Mono',
+                scrollBeyondLastLine: false,
+                padding: { top: 20 }
+            });
+
+            // Listen for content changes to update local state
+            monacoEditor.onDidChangeModelContent(() => {
+                fileContents[currentFile] = monacoEditor.getValue();
+                triggerSave(); // Auto-save on type
+            });
+        });
+
+        // --- DOM Elements ---
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalOutput = document.getElementById('terminal-output');
+        let monacoEditor = null;
+        const apiKeyInput = document.getElementById('api-key-input');
+        const aiBadge = document.getElementById('ai-badge');
+        const suggestionArea = document.getElementById('suggestion-area');
+        const saveStatus = document.getElementById('save-status');
+        const responseStyle = document.getElementById('response-style');
+        const outputBody = document.getElementById('output-body');
+
+        // Views
+        const dashboardView = document.getElementById('dashboard-view');
+        const workspaceView = document.getElementById('workspace-view');
+        const problemsGrid = document.getElementById('problems-grid');
+        const navReturn = document.getElementById('nav-return');
+
+        // Filters
+        const searchInput = document.getElementById('search-input');
+        const diffFilter = document.getElementById('diff-filter');
+        const statusFilter = document.getElementById('status-filter');
+
+        // Problem Pane Elements
+        const pTitle = document.getElementById('p-title');
+        const pDesc = document.getElementById('p-desc');
+        const pObjectives = document.getElementById('p-objectives');
+        const pConstraints = document.getElementById('p-constraints');
+        const activeChallenge = document.getElementById('active-challenge');
+
+        let currentLessonId = "";
+        let chatHistory = [];
+        let saveTimeout;
+        let allProblems = []; // Store catalog data
+        let userProgress = {}; // Store progress data
+        
+        // --- Editor State ---
+        let currentFile = 'solution.py';
+        let fileContents = {
+            'solution.py': "# Write your solution here\n\n",
+            'tests.py': "# Write your tests here\n\nprint('Running tests...')\n"
+        };
+
+        // --- Init ---
+        const storedKey = localStorage.getItem('groq_api_key');
+        if (storedKey) apiKeyInput.value = storedKey;
+        const storedStyle = localStorage.getItem('ai_response_style') || 'very_clear';
+        responseStyle.value = storedStyle;
+
+        apiKeyInput.addEventListener('change', () => {
+            localStorage.setItem('groq_api_key', apiKeyInput.value);
+            apiKeyInput.style.borderColor = 'var(--accent-primary)';
+            setTimeout(() => apiKeyInput.style.borderColor = 'var(--border-color)', 1000);
+        });
+        responseStyle.addEventListener('change', () => {
+            localStorage.setItem('ai_response_style', responseStyle.value);
+        });
+
+        // Initialize App
+        loadCatalog();
+
+        function openCatalog() {
+            showDashboard();
+        }
+
+        // --- Editor Tabs Logic ---
+        function switchTab(fileName) {
+            if (!monacoEditor) return;
+            
+            // Save current before switching (already handled by onDidChangeModelContent but good to be safe)
+            fileContents[currentFile] = monacoEditor.getValue();
+            
+            // Update active state
+            currentFile = fileName;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            if (fileName === 'solution.py') document.getElementById('tab-solution').classList.add('active');
+            if (fileName === 'tests.py') document.getElementById('tab-tests').classList.add('active');
+            
+            // Set new value
+            const newValue = fileContents[fileName] || "";
+            monacoEditor.setValue(newValue);
+        }
+
+        // --- Dashboard Logic ---
+
+        function showDashboard() {
+            workspaceView.style.display = 'none';
+            dashboardView.style.display = 'flex';
+            if (currentLessonId) {
+                navReturn.style.display = 'flex';
+            }
+        }
+
+        function showWorkspace() {
+            if (!currentLessonId) return;
+            dashboardView.style.display = 'none';
+            workspaceView.style.display = 'flex';
+        }
+
+        function loadCatalog() {
+            fetch('/api/catalog')
+                .then(res => res.json())
+                .then(data => {
+                    allProblems = data.problems;
+                    userProgress = data.progress;
+                    renderCatalog(allProblems);
+                })
+                .catch(err => {
+                    problemsGrid.innerHTML = `<div style="color:var(--text-muted)">Failed to load catalog. ${err}</div>`;
+                });
+        }
+
+        function renderCatalog(problems) {
+            if (problems.length === 0) {
+                problemsGrid.innerHTML = `<div style="color:var(--text-muted)">No problems found matching criteria.</div>`;
+                return;
+            }
+
+            problemsGrid.innerHTML = problems.map(p => {
+                const isCompleted = userProgress[p.id]?.status === 'completed';
+                const statusLabel = isCompleted ? '<span style="color:var(--accent-primary)">✓ SOLVED</span>' : '<span>START</span>';
+                
+                // Determine difficulty class
+                let diffClass = 'diff-easy';
+                if (p.difficulty === 'Medium') diffClass = 'diff-medium';
+                if (p.difficulty === 'Hard') diffClass = 'diff-hard';
+                if (p.difficulty === 'Google-Hard' || p.difficulty === 'Google Interview') diffClass = 'diff-google';
+
+                return `
+                <div class="problem-card" onclick="startProblem('${p.id}')">
+                    <div class="card-header">
+                        <span class="card-difficulty ${diffClass}">${p.difficulty}</span>
+                        ${isCompleted ? '<span style="color:var(--accent-primary)">✓</span>' : ''}
+                    </div>
+                    <div class="card-title">${p.title}</div>
+                    <div class="card-desc">${p.description}</div>
+                    <div class="card-tags">
+                        ${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+                    </div>
+                    <div class="card-footer">
+                        <div class="progress-mini">
+                            <div class="progress-label">
+                                <span>Success Rate</span>
+                                <span>${Math.floor(Math.random() * 40 + 40)}%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: ${Math.floor(Math.random() * 60 + 20)}%"></div>
+                            </div>
+                        </div>
+                        <button class="btn-card-action ${isCompleted ? '' : 'primary'}">
+                            ${isCompleted ? 'REVIEW' : 'SOLVE'}
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+        
+        function togglePseudocode() {
+            const el = document.getElementById('p-pseudocode');
+            const btn = document.getElementById('btn-toggle-pseudocode');
+            if (el.style.display === 'none') {
+                el.style.display = 'block';
+                btn.innerText = '[HIDE]';
+            } else {
+                el.style.display = 'none';
+                btn.innerText = '[SHOW]';
+            }
+        }
+
+        function toggleGroup(id) {
+            const el = document.getElementById(id);
+            const arrow = document.getElementById('arrow-' + id);
+            if (el.style.display === 'none') {
+                el.style.display = 'grid';
+                if(arrow) arrow.style.transform = 'rotate(90deg)';
+            } else {
+                el.style.display = 'none';
+                if(arrow) arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function renderGrouped(groups) {
+            if (!groups || groups.length === 0) {
+                problemsGrid.innerHTML = `<div style="color:var(--text-muted)">No data.</div>`;
+                return;
+            }
+            problemsGrid.innerHTML = groups.map((g, index) => {
+                const groupId = `group-${index}`;
+                const cards = g.problems.map(p => {
+                    let diffClass = 'diff-easy';
+                    if (p.difficulty === 'Medium') diffClass = 'diff-medium';
+                    if (p.difficulty === 'Hard' || p.difficulty === 'Google-Hard') diffClass = 'diff-hard';
+                    return `
+                    <div class="problem-card" onclick="startProblem('${p.id}')">
+                        <div class="card-header">
+                            <span class="card-difficulty ${diffClass}">${p.difficulty}</span>
+                        </div>
+                        <div class="card-title">${p.title}</div>
+                        <div class="card-desc">${p.description}</div>
+                        <div class="card-tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+                        <div class="card-footer">
+                            <button class="btn-card-action primary">SOLVE</button>
+                        </div>
+                    </div>`;
+                }).join('');
+                
+                return `
+                <div class="group-header" onclick="toggleGroup('${groupId}')" style="grid-column: 1 / -1; margin: 10px 0; color: var(--accent-neon); font-family:'JetBrains Mono'; cursor: pointer; display: flex; align-items: center; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 6px; user-select: none;">
+                    <span id="arrow-${groupId}" style="margin-right: 10px; transition: transform 0.2s;">▶</span> 
+                    <span style="font-weight: bold; font-size: 1.1em;">${g.group}</span>
+                    <span style="margin-left: auto; color: var(--text-muted); font-size: 0.8em;">${g.problems.length} problems</span>
+                </div>
+                <div id="${groupId}" style="display: none; grid-column: 1 / -1; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px;">
+                    ${cards}
+                </div>
+                `;
+            }).join('');
+        }
+
+        function filterProblems() {
+            const query = searchInput.value.toLowerCase();
+            const diff = diffFilter.value;
+            const status = statusFilter.value;
+
+            const filtered = allProblems.filter(p => {
+                // Search
+                const matchSearch = p.title.toLowerCase().includes(query) || 
+                                    p.description.toLowerCase().includes(query) ||
+                                    p.tags.some(t => t.toLowerCase().includes(query));
+                
+                // Difficulty
+                const matchDiff = diff === 'all' || p.difficulty === diff;
+
+                // Status
+                const isCompleted = userProgress[p.id]?.status === 'completed';
+                let matchStatus = true;
+                if (status === 'completed') matchStatus = isCompleted;
+                if (status === 'new') matchStatus = !isCompleted;
+
+                return matchSearch && matchDiff && matchStatus;
+            });
+
+            renderCatalog(filtered);
+        }
+
+        function applyFilter(type) {
+            // Update UI active state
+            document.querySelectorAll('.dash-nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`filter-${type}`).classList.add('active');
+
+            // Reset other filters
+            diffFilter.value = 'all';
+            statusFilter.value = 'all';
+            searchInput.value = '';
+
+            if (type === 'all') {
+                renderCatalog(allProblems);
+            } else if (type === 'google') {
+                searchInput.value = 'google'; 
+                const filtered = allProblems.filter(p => p.tags.some(t => t.toLowerCase().includes('google')) || p.difficulty === 'Google-Hard' || p.difficulty === 'Google Interview');
+                renderCatalog(filtered);
+            } else if (type === 'beginner') {
+                // Filter for both "Beginner" and "Easy"
+                const filtered = allProblems.filter(p => p.difficulty === 'Beginner' || p.difficulty === 'Easy');
+                renderCatalog(filtered);
+            } else if (type === 'intermediate') {
+                diffFilter.value = 'Medium';
+                filterProblems();
+            } else if (type === 'advanced') {
+                // Filter for "Hard" and "Google-Hard"
+                const filtered = allProblems.filter(p => p.difficulty === 'Hard' || p.difficulty === 'Google-Hard' || p.difficulty === 'Google Interview');
+                renderCatalog(filtered);
+            }
+        }
+        
+        function loadConcepts() {
+            fetch('/api/concepts')
+                .then(res => res.json())
+                .then(data => {
+                    renderGrouped(data.groups);
+                });
+        }
+        function loadTechniques() {
+            fetch('/api/techniques')
+                .then(res => res.json())
+                .then(data => {
+                    renderGrouped(data.groups);
+                });
+        }
+
+        function startProblem(id) {
+            // Check if we need to switch lesson
+            if (currentLessonId !== id) {
+                // Save current if exists
+                if (currentLessonId) {
+                    saveProgress();
+                }
+                loadLesson(id);
+            } else {
+                showWorkspace();
+            }
+        }
+
+        // --- Workspace Logic ---
+
+        function loadLesson(lessonId) {
+            fetch(`/api/lesson/${lessonId}`)
+                .then(res => res.json())
+                .then(data => {
+                    currentLessonId = data.lesson_id;
+                    renderProblem(data.content);
+                    
+                    // Switch view
+                    showWorkspace();
+                    navReturn.style.display = 'flex';
+
+                    // Restore state if exists
+                    if (data.saved_state) {
+                        fileContents['solution.py'] = data.saved_state.code || "";
+                        // If we had saved tests, we'd load them here. For now, reset tests.
+                        fileContents['tests.py'] = "# Write your tests here\n\nprint('Running tests...')\n";
+                        
+                        // Switch to solution tab by default
+                        switchTab('solution.py');
+                        
+                        chatHistory = data.saved_state.history || [];
+                        renderChatHistory(chatHistory);
+                    } else {
+                        // Default starter code if none
+                        fileContents['solution.py'] = "# Write your solution here\n\n";
+                        fileContents['tests.py'] = "# Write your tests here\n\nprint('Running tests...')\n";
+                        switchTab('solution.py');
+                        
+                        chatHistory = [];
+                        terminalOutput.innerHTML = `
+                            <div class="chat-msg chat-system">
+                                [AI_GUIDE]: SYSTEM_READY<br>
+                                Welcome to the workspace. Explain your logic before implementing.
+                            </div>
+                        `;
+                    }
+
+                    // Reset hints
+                    suggestionArea.innerHTML = "";
+                    addOptionCard("Ask for Hint", "Get a nudge in the right direction");
+                    addOptionCard("Explain Concept", "Deep dive into the theory");
+                });
+        }
+
+        function renderProblem(content) {
+            pTitle.innerText = content.title;
+            pDesc.innerText = content.description;
+            activeChallenge.innerText = content.problem; // Header update
+
+            if (content.objectives) {
+                pObjectives.innerHTML = content.objectives.map((obj, i) => 
+                    `<li><span class="req-num">${(i+1).toString().padStart(2, '0')}.</span> ${obj}</li>`
+                ).join('');
+            } else {
+                pObjectives.innerHTML = '';
+            }
+
+            if (content.constraints) {
+                pConstraints.innerHTML = content.constraints.map(c => 
+                    `<li>- ${c}</li>`
+                ).join('');
+            } else {
+                pConstraints.innerHTML = '';
+            }
+            
+            document.getElementById('p-pseudocode').innerText = content.pseudocode || '';
+            document.getElementById('p-pseudocode').style.display = 'none';
+            const btnPseudo = document.getElementById('btn-toggle-pseudocode');
+            if(btnPseudo) btnPseudo.innerText = '[SHOW]';
+            if (content.concepts_needed && content.concepts_needed.length) {
+                document.getElementById('p-concepts').innerHTML = content.concepts_needed.map((c, i) => 
+                    `<li><span class="req-num">${(i+1).toString().padStart(2,'0')}.</span> ${c}</li>`
+                ).join('');
+            } else {
+                document.getElementById('p-concepts').innerHTML = '';
+            }
+        }
+
+        function renderChatHistory(history) {
+            terminalOutput.innerHTML = `
+                <div class="chat-msg chat-system">
+                    [AI_GUIDE]: HISTORY_RESTORED<br>
+                    Previous session loaded.
+                </div>
+            `;
+            history.forEach(msg => {
+                addMessage(msg.role, msg.content, false); // false = don't push to history array again
+            });
+        }
+
+        // --- Chat & Logic ---
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const text = terminalInput.value.trim();
+                if (text) {
+                    addMessage('user', text);
+                    terminalInput.value = '';
+                    sendToAI(text);
+                }
+            }
+        });
+
+        function addMessage(type, text, updateHistory = true) {
+            const msg = document.createElement('div');
+            msg.className = `chat-msg chat-${type}`;
+            
+            if (text.includes("```")) {
+                text = text.replace(/```python/g, '<div style="background:#222; padding:10px; border-radius:4px; margin:5px 0;">');
+                text = text.replace(/```/g, '</div>');
+            }
+            
+            msg.innerHTML = text.replace(/\n/g, '<br>');
+            terminalOutput.appendChild(msg);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+
+            if (updateHistory && type !== 'system') {
+                chatHistory.push({ role: type, content: text });
+                triggerSave();
+            }
+        }
+
+        function sendToAI(userMessage) {
+            aiBadge.classList.add('visible');
+            const key = apiKeyInput.value;
+
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    message: userMessage,
+                    code: monacoEditor ? monacoEditor.getValue() : "",
+                    history: chatHistory,
+                    api_key: key,
+                    lesson_id: currentLessonId,
+                    response_style: responseStyle.value,
+                    hint_level: document.getElementById('hint-level-select').value
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                aiBadge.classList.remove('visible');
+                
+                if (data.response.startsWith("Error")) {
+                     addMessage('system', data.response);
+                     return;
+                }
+
+                addMessage('ai', data.response);
+
+                if (data.suggested_code) {
+                    addMessage('ai', "Suggested Code:\n```python\n" + data.suggested_code + "\n```");
+                }
+
+                if (data.logical_step) {
+                    const stepComment = `\n# [PLAN] ${data.logical_step}\n`;
+                    const currentCode = monacoEditor ? monacoEditor.getValue() : "";
+                    if (!currentCode.includes(stepComment.trim())) {
+                        if (monacoEditor) {
+                            monacoEditor.setValue(currentCode + stepComment);
+                        }
+                        addMessage('system', `>> Logical step pinned to editor: "${data.logical_step}"`);
+                        triggerSave();
+                    }
+                }
+            })
+            .catch(err => {
+                aiBadge.classList.remove('visible');
+                addMessage('system', "Connection Error: " + err);
+            });
+        }
+
+        // --- Option Cards ---
+        function addOptionCard(label, text) {
+            const card = document.createElement('div');
+            card.className = 'option-card';
+            card.innerHTML = `
+                <div class="option-info">
+                    <div class="option-label">${label}</div>
+                    <div class="option-text">${text}</div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            `;
+            card.onclick = () => {
+                const prompt = `[${label}]: ${text}`;
+                addMessage('user', prompt);
+                sendToAI(prompt);
+            };
+            suggestionArea.appendChild(card);
+        }
+
+        // --- Save & Execute ---
+        // editor.addEventListener('input', triggerSave);
+
+        function triggerSave() {
+            saveStatus.innerText = "SAVING...";
+            saveStatus.style.color = "var(--accent-neon)";
+            
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                saveProgress().then(() => {
+                    saveStatus.innerText = "SAVED";
+                    saveStatus.style.color = "var(--text-muted)";
+                });
+            }, 1000);
+        }
+
+        function saveProgress() {
+            if (!currentLessonId) return Promise.resolve();
+            
+            // Always save the solution code, regardless of which tab is active
+            return fetch('/api/save', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    lesson_id: currentLessonId,
+                    code: fileContents['solution.py'],
+                    history: chatHistory,
+                    status: "in_progress"
+                })
+            });
+        }
+
+        function runCode() {
+            saveStatus.innerText = "RUNNING...";
+            saveStatus.style.color = "var(--accent-neon)";
+            
+            fetch('/api/execute', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    code: fileContents[currentFile] || ""
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                const sep = document.createElement('div');
+                sep.style.borderTop = "1px dashed #333";
+                sep.style.margin = "10px 0";
+                outputBody.appendChild(sep);
+                if (data.stdout) {
+                    const out = document.createElement('div');
+                    out.style.color = "white";
+                    out.style.whiteSpace = "pre-wrap";
+                    out.style.fontFamily = "JetBrains Mono";
+                    out.textContent = data.stdout;
+                    outputBody.appendChild(out);
+                }
+                if (data.stderr) {
+                    const err = document.createElement('div');
+                    err.style.color = "#f85149";
+                    err.style.whiteSpace = "pre-wrap";
+                    err.style.fontFamily = "JetBrains Mono";
+                    err.textContent = "Error:\n" + data.stderr;
+                    outputBody.appendChild(err);
+                }
+                if (!data.stdout && !data.stderr) {
+                    const info = document.createElement('div');
+                    info.style.color = "var(--text-muted)";
+                    info.textContent = `[Process finished with exit code ${data.exit_code}]`;
+                    outputBody.appendChild(info);
+                }
+                outputBody.scrollTop = outputBody.scrollHeight;
+                saveStatus.innerText = "SAVED";
+                saveStatus.style.color = "var(--text-muted)";
+            })
+            .catch(err => {
+                const fail = document.createElement('div');
+                fail.style.color = "red";
+                fail.textContent = "Execution failed: " + err;
+                outputBody.appendChild(fail);
+                saveStatus.innerText = "SAVED";
+                saveStatus.style.color = "var(--text-muted)";
+            });
+        }
+        function clearOutput() {
+            if (outputBody) outputBody.innerHTML = "";
+        }
+
+        function executeValidation() {
+            saveStatus.innerText = "VALIDATING...";
+            
+            fetch('/api/guide', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    lesson_id: currentLessonId,
+                    code: fileContents['solution.py'],
+                    cursor_pos: 0,
+                    api_key: apiKeyInput.value
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.type === 'success') {
+                    addMessage('system', `<span style="color:var(--accent-neon)">✔ SUCCESS: ${data.message}</span>`);
+                    // Mark as completed in DB
+                    fetch('/api/save', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            lesson_id: currentLessonId,
+                            code: fileContents['solution.py'],
+                            history: chatHistory,
+                            status: "completed"
+                        })
+                    }).then(() => {
+                        // Refresh catalog to show checkmark
+                        loadCatalog();
+                    });
+                } else if (data.type === 'alert') {
+                    addMessage('system', `<span style="color:orange">⚠ WARNING: ${data.message}</span>`);
+                } else {
+                    addMessage('system', `ℹ ${data.message}`);
+                }
+                saveStatus.innerText = "SAVED";
+            });
+        }
+
+        // --- Resizing Logic ---
+        const resizeHandle = document.getElementById('editor-resize-handle');
+        const outputPanel = document.getElementById('output-panel');
+        let isResizing = false;
+        let lastDownY = 0;
+        let lastHeight = 160;
+
+        resizeHandle.addEventListener('mousedown', (e) => {
+            isResizing = true;
+            lastDownY = e.clientY;
+            lastHeight = outputPanel.offsetHeight;
+            document.body.style.cursor = 'ns-resize';
+            e.preventDefault(); // Prevent text selection
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isResizing) return;
+            
+            const delta = lastDownY - e.clientY; // Drag up = positive delta
+            const newHeight = lastHeight + delta;
+            
+            // Min/Max constraints
+            // Min: 40px (header), Max: 80% of container or 600px
+            if (newHeight > 40 && newHeight < (window.innerHeight - 200)) {
+                outputPanel.style.height = newHeight + 'px';
+                if (monacoEditor) monacoEditor.layout(); // Important!
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (isResizing) {
+                isResizing = false;
+                document.body.style.cursor = 'default';
+            }
+        });
+    </script>
+</body>
+</html>

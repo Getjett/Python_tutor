@@ -1,0 +1,622 @@
+{
+    "progress": {
+        "test_lesson": {
+            "code": "print(1)",
+            "history": [],
+            "status": "in_progress"
+        },
+        "hello_world": {
+            "code": "print(\"Hello, World!\")",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "That's a wonderful question! Asking for guidance, even when you feel close, is a key part of learning.\n\nHowever, when I look at your current code:\n\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\nprint(\"Hello, World!\")\n</div>\n\nIt appears you have already mastered the core task!\n\n1. **Objective Check:**\n    *   Did you use the `print()` function? **Yes.**\n    *   Did you output the exact string `'Hello, World!'`? **Yes.**\n\nYour solution is concise, correct, and perfectly meets all the requirements of this introductory problem. Great job!\n\nThere is no further nudge needed\u2014you are ready to submit this solution."
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\nprint(\"Hello, World!\")\n</div>"
+                }
+            ],
+            "status": "in_progress"
+        },
+        "solid_1": {
+            "code": "",
+            "history": [],
+            "status": "in_progress"
+        },
+        "solid_2": {
+            "code": "\n# [PLAN] Define the `User` data model (preferably using `dataclass`) and ensure it remains persistence-agnostic.\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "That's a great request. When starting a refactoring process focused on decoupling, the first step is always to solidify the core domain model and then identify the layer that will handle the external concerns (like persistence).\n\nSince our goal is to decouple persistence, we need two components: the data model and the repository.\n\n### Initial Nudge\n\n1.  **Define the Data Model:** Start by creating the `User` class. Remember the constraint: it must be a **pure data model**. Using `dataclasses` is an excellent Pythonic way to enforce this. What attributes do you think a basic `User` needs?\n2.  **Define the Persistence Handler:** Once `User` is ready, create the shell for the `UserRepository`. This class will encapsulate *all* data access logic.\n\nLet's begin by defining the `User` class.\n\nHere is the setup for the `User` class to get us rolling:"
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\nfrom dataclasses import dataclass\n\n@dataclass\nclass User:\n    id: int\n    name: str\n\n# Next, we need to define the UserRepository class.\n</div>"
+                }
+            ],
+            "status": "in_progress"
+        },
+        "decorators_1": {
+            "code": "",
+            "history": [],
+            "status": "in_progress"
+        },
+        "generators_yield": {
+            "code": "",
+            "history": [],
+            "status": "in_progress"
+        },
+        "context_managers": {
+            "code": "",
+            "history": [],
+            "status": "in_progress"
+        },
+        "variables": {
+            "code": "",
+            "history": [],
+            "status": "in_progress"
+        },
+        "lists_intro": {
+            "code": "",
+            "history": [],
+            "status": "in_progress"
+        },
+        "loops_basics": {
+            "code": "",
+            "history": [],
+            "status": "in_progress"
+        },
+        "control_flow": {
+            "code": "",
+            "history": [],
+            "status": "in_progress"
+        },
+        "functions_1": {
+            "code": "\n# [PLAN] Define the function `add` which accepts two arguments (`num1` and `num2`).\ndef add(num1, num2):\n    value = num1 + num2\n    return value\n\n    ",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "You're looking for the first nudge! Excellent.\n\nWe need to start by meeting the first objective: **Define a function with arguments.**\n\nIn Python, all function definitions begin with the keyword `def`, followed by the function name (in this case, `add`), and then a list of parameters inside parentheses.\n\nI've added the basic signature to your code to get you started.\n\nNow that we have the function defined, the next objective is to **Return a value**. How do you combine your two arguments (`num1` and `num2`) and send the result back to whoever called the function?\n\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\ndef add(num1, num2):\n    #\n</div>"
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\ndef add(num1, num2):\n    #\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "That's a great start! You have successfully defined the function signature, which handles the first objective.\n\nThe next step is to implement the logic inside the function body.\n\nThink about the remaining objectives:\n\n1.  How do you calculate the **sum** of `num1` and `num2`?\n2.  How do you ensure that calculated sum is **sent back** as the result of the function call (meeting the \"Return a value\" objective)?\n\nWhat Python keyword must you use to make the function output its result?"
+                }
+            ],
+            "status": "completed"
+        },
+        "two_sum": {
+            "code": "# Write your solution here\n\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "explain the Question better."
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To tackle the Two Sum problem, let's break it down into manageable parts. The goal is to find two indices in the given array `nums` such that the elements at these indices add up to the `target` value. \n\nA good starting point would be to think about how you can efficiently look up the complement of a number (i.e., the value needed to reach the target) in the array. One approach to achieve this is by using a data structure that allows for fast lookups.\n\nHere's a nudge in the right direction: Consider using a dictionary (or hash map) to store the numbers you've seen so far and their indices. This way, for each number, you can quickly check if its complement (target - current number) has been encountered before.\n\nThis approach aligns with the Single Responsibility Principle (SRP) of SOLID principles, as it separates the concern of finding complements from the rest of the logic, making the code more modular and easier to understand.\n\nLet's start with setting up the dictionary and iterating through the array. We'll build upon this foundation."
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\ndef two_sum(nums, target):\n    num_dict = {}\n    for i, num in enumerate(nums):\n        # We'll add the logic to check for the complement here\n        pass\n    return []\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To get a nudge in the right direction, let's break down the problem. We need to find two numbers in the array that add up to the target. We can achieve this by iterating through the array and checking if the difference between the target and the current number exists in the array. However, this approach would be inefficient as it would require nested loops, resulting in a time complexity of O(n^2).\n\nA better approach would be to use a dictionary to store the numbers we've seen so far and their indices. This way, we can check if the difference between the target and the current number exists in the dictionary in constant time.\n\nHere's a hint to get you started:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\ndef two_sum(nums, target):\n    num_dict = {}  # dictionary to store numbers and their indices\n    for i, num in enumerate(nums):\n        # calculate the difference between the target and the current number\n        diff = target - num\n        # check if the difference exists in the dictionary\n        if diff in num_dict:\n            # if it exists, return the indices of the two numbers\n            return [num_dict[diff], i]\n        # if not, add the current number and its index to the dictionary\n        num_dict[num] = i\n    # if no solution is found, return an empty list\n    return []\n</div>\nNow it's your turn! Try to implement the solution based on this hint."
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\ndef two_sum(nums, target):\n    num_dict = {}  # dictionary to store numbers and their indices\n    for i, num in enumerate(nums):\n        # calculate the difference between the target and the current number\n        diff = target - num\n        # check if the difference exists in the dictionary\n        if diff in num_dict:\n            # if it exists, return the indices of the two numbers\n            return [num_dict[diff], i]\n        # if not, add the current number and its index to the dictionary\n        num_dict[num] = i\n    # if no solution is found, return an empty list\n    return []\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "[Explain Concept]: Deep dive into the theory"
+                },
+                {
+                    "role": "ai",
+                    "content": "To tackle the Two Sum problem, let's break down the theory behind it. The goal is to find two numbers in an array that add up to a given target. We can approach this by iterating through the array and, for each number, checking if there's another number that, when added to it, equals the target.\n\nA key concept here is the use of a data structure that allows efficient lookups. In this case, a dictionary (or hash map) is ideal because it enables us to store numbers as keys and their indices as values. This way, as we iterate through the array, we can quickly check if a number that complements the current number (i.e., the number that, when added to the current number, equals the target) has been seen before.\n\nThe theory behind this approach is based on the following steps:\n\n1. **Initialize an empty dictionary** to store numbers and their indices.\n2. **Iterate through the array**. For each number, calculate its complement (target - current number).\n3. **Check if the complement is in the dictionary**. If it is, it means we've found two numbers that add up to the target, so we return their indices.\n4. **If the complement is not in the dictionary**, add the current number and its index to the dictionary and continue to the next number.\n\nThis approach ensures we solve the problem efficiently, avoiding unnecessary iterations and keeping the time complexity to O(n), where n is the length of the array.\n\nLet's outline the logical step for our solution:\n\nNow, let's start implementing this approach in code. We'll begin by defining the function and initializing the dictionary."
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\ndef two_sum(nums, target):\n    # Initialize an empty dictionary to store numbers and their indices\n    num_dict = {}\n    \n    # Iterate through the array\n    for i, num in enumerate(nums):\n        # Calculate the complement of the current number\n        complement = target - num\n        \n        # Check if the complement is in the dictionary\n        if complement in num_dict:\n            # If it is, return the indices of the two numbers\n            return [num_dict[complement], i]\n        \n        # If the complement is not in the dictionary, add the current number and its index\n        num_dict[num] = i\n\n# Example usage\nnums = [2, 7, 11, 15]\ntarget = 9\nprint(two_sum(nums, target))  # Output: [0, 1]\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To solve the Two Sum problem, consider using a data structure that allows for efficient lookups. What data structure comes to mind that can store numbers and their corresponding indices, enabling you to find a number's complement (target - number) in constant time? \n\nThink about how you can iterate through the array and utilize this data structure to find the two numbers that add up to the target.\n\nNow, think about how you can implement this step in code. What would be the keys and values in your dictionary?"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To solve the Two Sum problem, consider using a data structure that allows for efficient lookups. What data structure comes to mind when you think of fast lookups?\n\nThink about how you can utilize this data structure to find the two indices that sum to the target."
+                }
+            ],
+            "status": "in_progress"
+        },
+        "lru_cache": {
+            "code": "",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                }
+            ],
+            "status": "in_progress"
+        },
+        "prob_105": {
+            "code": "# Write your solution here\n\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "[SYSTEM] AI Access Required. Please enter your Google Gemini API Key in the settings (top right)."
+                }
+            ],
+            "status": "in_progress"
+        },
+        "fw_fastapi": {
+            "code": "# Write your solution here\n\n\n# [PLAN] Use a dictionary to store numbers and their indices as you iterate through the array.\n\n# [PLAN] Use a dictionary to store numbers and their indices as you iterate through the array, checking for the complement of each number.\n\n# [PLAN] - Import FastAPI\n- Create a FastAPI application instance\n- Define a route for \"/\"\n\n# [PLAN] Import FastAPI and create a FastAPI application instance.\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To get started with creating a minimal FastAPI app, let's break it down into smaller, manageable steps. \n\n1. **Understand the Objective**: The main goal here is to create a FastAPI application that can handle routes. \n2. **Identify the Route**: Since the objective mentions a \"Route\", we need to decide what kind of route we want to create. For a \"Hello\" app, a simple route that returns \"Hello\" when accessed would suffice.\n3. **Set Up FastAPI**: We need to import FastAPI and create an instance of it to start building our application.\n4. **Define the Route**: We will define a route, for example, `/`, that when accessed, returns \"Hello\".\n\nGiven these steps, let's start with setting up FastAPI and defining our first route.\n\nHere's how you can implement these steps in code:"
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/\")\ndef read_root():\n    return {\"Hello\": \"World\"}\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To get started with the FastAPI app, you need to import the FastAPI class and create an instance of it.\n\nStart with: `from fastapi import FastAPI` and then create the app instance. \n\nWhat do you think should be the next step after creating the app instance?"
+                }
+            ],
+            "status": "in_progress"
+        },
+        "trapping_rain_water": {
+            "code": "# Write your solution here\n\n\n# [PLAN] Use two pointers, one starting from the left and one from the right, to track the maximum height on both sides.\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To solve the Trapping Rain Water problem, let's break it down into manageable steps. \n\nHere's a nudge in the right direction:\n\n1. **Understand the Problem**: We need to calculate the total amount of water that can be trapped between bars in the elevation map. \n2. **Identify Key Concepts**: The amount of water that can be trapped at each position is determined by the minimum of the maximum height to the left and the maximum height to the right.\n3. **Determine the Approach**: We can use a two-pointer approach to track the maximum height to the left and the right.\n\nTo achieve O(n) time complexity, we'll only iterate through the elevation map once.\n\nNow, let's think about how we can implement this approach in code. We'll need to initialize variables to store the maximum height on the left and right, as well as the total amount of trapped water."
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\ndef trap(height):\n    # Initialize variables\n    left, right = 0, len(height) - 1\n    max_left, max_right = 0, 0\n    total_water = 0\n    \n    # Iterate through the elevation map\n    while left <= right:\n        # Update max_left and max_right\n        if height[left] < height[right]:\n            if height[left] >= max_left:\n                max_left = height[left]\n            else:\n                total_water += max_left - height[left]\n            left += 1\n        else:\n            if height[right] >= max_right:\n                max_right = height[right]\n            else:\n                total_water += max_right - height[right]\n            right -= 1\n            \n    return total_water\n</div>"
+                }
+            ],
+            "status": "in_progress"
+        },
+        "fn_args_defaults": {
+            "code": "# Write your solution here\n\n\n# [PLAN] Define a function with an integer parameter that has a default value.\n\n# [PLAN] Define a function with an integer parameter that has a default value, for example, `def my_function(my_param=10):`.\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Explain Concept]: Deep dive into the theory"
+                },
+                {
+                    "role": "ai",
+                    "content": "Default arguments in Python allow you to set a value for a parameter if no value is passed when calling the function. Think about how you can apply this to the given problem, focusing on setting default values for integer arguments. \n\nConsider this: what if you want a function to have an optional integer parameter? How would you define it?"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "I'd be happy to help you with the Args Defaults problem. \n\nTo get started, let's break down the problem. We need to define a function that takes an integer parameter with a default value. \n\nHere's a step-by-step guide to help you:\n\n1. **Define the function**: We'll start by defining a function. In Python, we use the `def` keyword to define a function.\n2. **Specify the parameter**: We'll specify the parameter that our function will take. Since we want the parameter to have a default value, we'll use the `=` operator to assign a default value to it.\n3. **Choose a default value**: We need to choose a default value for our parameter. Since the constraint is that the parameter should be an integer, we can choose any integer as the default value.\n\nNow, let's write the code:"
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\ndef my_function(my_param=10):\n    # We can print the value of my_param to test our function\n    print(my_param)\n\n# Test the function with and without passing a value for my_param\nmy_function()  # This will print 10\nmy_function(20)  # This will print 20\n</div>"
+                }
+            ],
+            "status": "in_progress"
+        },
+        "core_basics_mock_16": {
+            "code": "",
+            "history": [],
+            "status": "in_progress"
+        },
+        "basics_echo_input": {
+            "code": "s = input()\r\nprint(s)\r\n\r\n\r\n# [PLAN] Use a prompt with input() to inform the user what to do.\r\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Explain Concept]: Deep dive into the theory"
+                },
+                {
+                    "role": "user",
+                    "content": "hi"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To get started with the \"Echo Input\" problem, let's break it down into smaller, manageable steps. \n\n1. The first objective is to read input. In Python, we can use a built-in function to read a line of text from the user. Can you think of a function that does this?\n2. Once we have the input, we need to store it in a variable so we can use it later. This is a fundamental concept in programming: taking in data, processing it (in this case, not processing but just holding onto it), and then outputting it.\n3. The second objective is to write output. After we've read and stored the input, we'll need to use another function to print it back out to the user.\n\nLet's focus on the first step: reading input. What do you think is the most straightforward way to read a line of text from the user in Python?\n\nRemember, the goal here is to keep it simple and focus on reading input first. Once we have that down, we can move on to echoing it back. \n\nLet me know your thoughts on how to proceed with reading the input, and we'll go from there."
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\n# No code to start with, let's build it up step by step\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "You're on the right track. Your code already uses `input()` and `print()`. \nConsider adding a prompt to guide the user. What happens when you run your code now?"
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\n# Consider this:\ns = input(\"Please enter a line of text: \")\nprint(s)\n</div>"
+                }
+            ],
+            "status": "in_progress"
+        },
+        "basics_format_output": {
+            "code": "\n# [PLAN] Define a variable with a valid integer value.\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To get started with formatting output using f-strings, what type of data do you think you'll be working with, and how do you plan to ensure it's a valid int? \n\nConsider the objectives: using f-string and casting types. How can you combine these concepts to achieve your goal?\n\nNow, think about how you can use an f-string to print this variable in a formatted way. What syntax do you need to use?"
+                }
+            ],
+            "status": "in_progress"
+        },
+        "valid_parentheses": {
+            "code": "",
+            "history": [],
+            "status": "in_progress"
+        },
+        "prob_10": {
+            "code": "",
+            "history": [],
+            "status": "in_progress"
+        },
+        "ops_eval_expr": {
+            "code": "# Write your solution here\n\n\n# [PLAN] Read input string\ns = input()\n\n# [PLAN] Read input string using `s = input()`.\n\n# [PLAN] Consider using the `split()` method.\n\n# [PLAN] Use the `split()` method to divide the input string into parts.\n\n# [PLAN] Use the `split()` method to divide the input string into parts.\nConvert each part into an integer.\nCalculate the total sum of these integers.\n\n# [PLAN] Use the `split()` method with '+' as the separator to divide the input string into parts.\n\n# [PLAN] Use the `split()` method with '+' as the separator.\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To get started, what's the first step in solving this problem? Look at the objectives: you need to read an input string. How can you do that in Python?\n\nThink about built-in functions that can help you with this."
+                },
+                {
+                    "role": "user",
+                    "content": "s = input(input_string)"
+                },
+                {
+                    "role": "ai",
+                    "content": "The issue with `s = input(input_string)` is that `input()` in Python doesn't take an argument. It directly reads user input. \n\nYou should use it like this: `s = input()`. This will read the input string from the user."
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\n# Write your solution here\n\n# [PLAN] Read input string\ns = input()\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "# [PLAN] Read input string using `s = input()`."
+                },
+                {
+                    "role": "ai",
+                    "content": "You've read the input string using `s = input()`. What's the next objective? You need to split the string by the '+' character. How can you achieve this in Python?"
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\n# Write your solution here\ns = input()\nparts = s.split('+')\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "can you explain the reading input strings?"
+                },
+                {
+                    "role": "ai",
+                    "content": "Reading input strings in Python can be done using the built-in `input()` function, which returns a string. You've already used it to read the input string `s`. \n\nNow, focus on splitting the string by the '+' character. What do you think the `split()` method can do for you?"
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\n# Write your solution here\ns = input()\nparts = s.split('+')\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "explain clearly"
+                },
+                {
+                    "role": "ai",
+                    "content": "To solve this problem, let's break it down into smaller, manageable parts. \n\nFirst, we need to read the input string, which you've already done using `s = input()`. This will give us a string that represents a simple addition expression, such as '10+20+5'.\n\nNext, we need to split this string by the '+' character. You've mentioned considering the `split()` method, which is a great approach. The `split()` method in Python splits a string into a list where each word is a list item. By default, it separates the string at spaces, but we can specify a separator, in this case, '+'.\n\nUsing `split('+')` will give us a list of strings, where each string represents a number in the addition expression. For example, '10+20+5' would be split into ['10', '20', '5'].\n\nNow, we need to convert each part of the list into an integer, because we can't perform arithmetic operations on strings. We can use a loop or a list comprehension to achieve this.\n\nFinally, we need to calculate the total sum of these integers. We can use the built-in `sum()` function in Python to add up all the numbers in the list.\n\nLet's think about how we can implement these steps in our code.\n\nTo help you better understand the process, let's consider an example. If the input string is '10+20+5', how would you split it and calculate the sum?\n\nHere's a possible implementation:"
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\n# Read input string\ns = input()\n\n# Split the input string by '+'\nparts = s.split('+')\n\n# Convert each part into an integer\nnumbers = [int(part) for part in parts]\n\n# Calculate the total sum\ntotal_sum = sum(numbers)\n\n# Print the total sum\nprint(total_sum)\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "I got it now thank you"
+                },
+                {
+                    "role": "ai",
+                    "content": "It seems like you're confident about the solution, but let's take a step back and review the objectives to ensure we're on the right track. We need to read an input string, split it by the '+' character, convert each part into an integer, and calculate the total sum. \n\nCan you tell me how you plan to implement the splitting of the input string into parts using the `split()` method? What argument will you pass to the `split()` method to achieve this?\n\nAlso, after splitting the string, how do you intend to convert each part into an integer? Will you use a loop or a list comprehension?\n\nLet's break it down step by step to ensure our solution is robust and follows best practices.\n\nPlease share your thoughts on how to proceed with the conversion of each part into an integer and the calculation of the total sum. I'll be happy to guide you further. \n\nOnce we have a clear plan, we can start writing the code. \n\nLet's wait for your response before proceeding."
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\n# No code yet, let's discuss the plan first\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To get started, focus on splitting the input string by the '+' character. What method in Python can you use to achieve this?\n\nNow, think about how you can convert each part into an integer and calculate the total sum. \n\nConsider using a loop to iterate over the parts and the `int()` function for conversion."
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\ns = input()\nparts = s.split('+')\n# Your code to convert parts to integers and calculate sum goes here\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To get started, focus on splitting the input string into parts using the '+' character as the separator. What method in Python can you use to achieve this?\n\nNow, think about how you can convert each part into an integer and calculate the total sum. Consider using a loop or a list comprehension to iterate over the parts and perform the necessary operations."
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\ns = input()\nparts = s.split('+')\n# Your code to convert parts to integers and calculate the sum goes here\n</div>"
+                }
+            ],
+            "status": "in_progress"
+        },
+        "prob_15": {
+            "code": "# Write your solution here\n\n",
+            "history": [],
+            "status": "in_progress"
+        },
+        "sw_max_sum_k": {
+            "code": "# Write your solution here\n\n",
+            "history": [],
+            "status": "in_progress"
+        },
+        "edge-case_handling_tech_mock_1": {
+            "code": "# Write your solution here\n\n\n# [PLAN] Identify potential edge cases\n\n# [PLAN] Identify the specific problem you're trying to solve and list potential edge cases related to the input or scenario.\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To get started with Edge-Case Handling, consider what kinds of inputs might cause issues for your function. Think about extreme values, empty inputs, or unexpected data types. \n\nWhat are some edge cases that come to mind for this problem?\n\nLet's begin by listing these out. Once you have a list, we can discuss how to handle them in your code."
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To get a nudge in the right direction for the Edge-Case Handling technique, let's break down the process into steps:\n\n1. **Understand the Problem**: Before diving into edge cases, ensure you have a clear understanding of what the problem is asking for. Since the problem description is not provided, let's assume it involves handling specific input conditions that could potentially cause issues in your code.\n2. **Identify Potential Edge Cases**: Think about the inputs or scenarios that could lead to unexpected behavior or errors in your code. These might include extreme values (like very large or very small numbers), boundary values (like zero or empty strings), or special characters.\n3. **Consider the Constraints**: Given that you're working with Standard Python 3, consider how Python handles different data types and how these might impact your edge case handling.\n\nTo apply Edge-Case Handling effectively, you'll want to follow a systematic approach to identifying and managing these cases.\n\nGiven that your current code is empty, let's start with a basic structure for handling edge cases. We'll need more information about the specific problem you're tackling to provide a more detailed example.\n\nFor now, consider this general approach:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\ndef handle_edge_cases(input_value):\n    # Check for edge cases here\n    if input_value == \"some_edge_case\":\n        # Handle the edge case\n        pass\n    else:\n        # General case handling\n        pass\n\n# Example usage\ninput_value = \"example_input\"\nhandle_edge_cases(input_value)\n</div>"
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\n# Since we don't have a specific problem to solve yet, let's keep this as a placeholder for now\ndef handle_edge_cases(input_value):\n    pass\n\n# We'll fill in the details as we progress\n</div>"
+                }
+            ],
+            "status": "in_progress"
+        },
+        "tp_valid_palindrome": {
+            "code": "# Write your solution here\n\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "Hey What is the basic structure that comes to your mind while solving problems in"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                }
+            ],
+            "status": "in_progress"
+        },
+        "tp_two_sum_sorted": {
+            "code": "# Write your solution here\n\n\n# [PLAN] Consider using two pointers, one at the start and one at the end of the array.\n\n# [PLAN] Use two pointers, one at the start and one at the end of the array, to find the two numbers that add up to the target.\n\n# [PLAN] Consider initializing two pointers, one at the start and one at the end of the array, and compare the sum of the numbers at these pointers to the target.\n\n# [PLAN] Define two pointers, `left` and `right`, to the start and end of the array, respectively.\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "Hi"
+                },
+                {
+                    "role": "ai",
+                    "content": "You've started working on the Two Sum II problem. What's your initial approach to solving it, considering the array is already sorted? Think about how you can utilize this property to find the two numbers that add up to the target."
+                },
+                {
+                    "role": "user",
+                    "content": "First I will take a number from index( sequentiallY based on the index number) and I will loop throug all the remaining values in the list. if it adds to the target value, I will store them in a different list. keep on doin git ?"
+                },
+                {
+                    "role": "ai",
+                    "content": "I see you're thinking of iterating through the list and checking every possible pair of numbers to see if they add up to the target. While this approach can work, it's not the most efficient way to solve this problem, especially for large lists.\n\nThe problem statement mentions that the array is already sorted in non-decreasing order. Can you think of a way to take advantage of this fact to simplify your solution?\n\nLet's go back to the plan we had in mind: using two pointers, one at the start and one at the end of the array. How do you think we could use these pointers to find the two numbers that add up to the target?\n\nConsider this: if the sum of the numbers at the current pointers is less than the target, what should we do with the pointers? And if the sum is greater than the target, what should we do then?\n\nLet's think about this step by step:\n\n1. Initialize two pointers, one at the start of the array (index 0) and one at the end of the array (index len(array) - 1).\n2. Calculate the sum of the numbers at the current pointers.\n3. Compare the sum to the target. If the sum is less than the target, move the left pointer to the right. If the sum is greater than the target, move the right pointer to the left.\n4. Repeat steps 2-3 until we find the two numbers that add up to the target.\n\nCan you think of how we could implement this in code?"
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\n# Initialize two pointers, one at the start and one at the end of the array\nleft = 0\nright = len(numbers) - 1\n\n# Calculate the sum of the numbers at the current pointers\nwhile left < right:\n    current_sum = numbers[left] + numbers[right]\n    \n    # Compare the sum to the target\n    if current_sum == target:\n        # Return the 1-based indices of the two numbers\n        return [left + 1, right + 1]\n    elif current_sum < target:\n        # Move the left pointer to the right\n        left += 1\n    else:\n        # Move the right pointer to the left\n        right -= 1\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "okay how did you got this idea though?"
+                },
+                {
+                    "role": "ai",
+                    "content": "The idea of using two pointers comes from the fact that the array is already sorted. Since we need to find two numbers that add up to a target, we can start by considering the smallest and largest numbers in the array. \n\nThink about what happens when the sum of the numbers at the two pointers is less than, equal to, or greater than the target. How would you move the pointers in each case to find the solution?\n\nNow, try to implement this step and see how it helps you achieve the objectives. I'll be happy to guide you further."
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\n# Initialize two pointers\nleft = 0\nright = len(numbers) - 1\n</div>"
+                },
+                {
+                    "role": "user",
+                    "content": "tell me what would be the output of the len(list) here"
+                },
+                {
+                    "role": "ai",
+                    "content": "The output of `len(list)` would depend on the list you're referring to. Since you haven't defined a list yet, let's focus on the problem at hand. \n\nYou have a sorted array of integers, and you want to find two numbers that add up to a target. Consider using two pointers, one at the start and one at the end of the array. \n\nWhat would be the initial values of these two pointers?\n\nLet's start with that."
+                },
+                {
+                    "role": "ai",
+                    "content": "Suggested Code:\n<div style=\"background:#222; padding:10px; border-radius:4px; margin:5px 0;\">\ndef two_sum(numbers, target):\n    left = 0\n    right = len(numbers) - 1\n</div>"
+                }
+            ],
+            "status": "in_progress"
+        },
+        "prob_11": {
+            "code": "# Write your solution here\n\n\n# [PLAN] Identify the state and transition in your DP approach.\n",
+            "history": [
+                {
+                    "role": "user",
+                    "content": "[Ask for Hint]: Get a nudge in the right direction"
+                },
+                {
+                    "role": "ai",
+                    "content": "To solve this problem, let's break it down. What is the core concept you're trying to optimize with DP? Think about the problem in terms of overlapping subproblems. \n\nConsider this: how can you store and reuse the results of expensive function calls to avoid redundant calculations?\n\nNow, think about how you can apply this to your array optimization. What data structure comes to mind for storing these results?"
+                }
+            ],
+            "status": "in_progress"
+        }
+    }
+}
